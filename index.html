@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebube Nwaigbo | Data Scientist and Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --bg:#0B0D10;
+    --panel:#14171C;
+    --panel-2:#1B1F26;
+    --accent:#E8A33D;
+    --accent-dim:#8a651f;
+    --text:#E7E9EC;
+    --text-dim:#9BA3AD;
+    --line:rgba(231,233,236,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body,#root{background:var(--bg);}
+  body{font-family:'Inter',sans-serif;color:var(--text);overflow-x:clip;}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:#0B0D10;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;}
+
+  .grad-text{background:linear-gradient(180deg,#F6E3B4 0%, var(--accent) 55%, #6b4a15 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;position:relative;z-index:20;}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:0.02em;}
+  .logo span{color:var(--accent);}
+  .navlinks{display:flex;gap:2.2rem;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);}
+  .navlinks a{transition:opacity .2s ease;}
+  .navlinks a:hover{opacity:.6;}
+  @media(max-width:640px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-bottom:56px;}
+  .eyebrow{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s ease forwards;animation-delay:.05s;}
+  .hero-heading{font-weight:700;line-height:0.92;letter-spacing:-0.03em;font-size:clamp(3rem,11vw,8.5rem);white-space:nowrap;opacity:0;animation:fadeUp .95s ease forwards;animation-delay:.2s;}
+  @media(max-width:640px){.hero-heading{white-space:normal;font-size:clamp(2.6rem,13vw,4rem);}}
+
+  .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3rem;gap:2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.5s;}
+  .hero-bottom p{max-width:280px;color:var(--text-dim);font-size:clamp(0.85rem,1.3vw,1.05rem);line-height:1.6;text-transform:uppercase;letter-spacing:0.02em;font-weight:300;}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:0.9rem 1.9rem;font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:transform .25s ease, background .25s ease;white-space:nowrap;}
+  .btn-solid{background:linear-gradient(123deg,#3a2400 7%,#E8A33D 45%,#B67421 72%,#6b4a15 100%);color:#0B0D10;box-shadow:0 4px 20px -4px rgba(232,163,61,.35);}
+  .btn-solid:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{background:rgba(231,233,236,.06);}
+
+  #magnet{will-change:transform;transition:transform .5s cubic-bezier(.2,.9,.3,1);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* MARQUEE (image-tile style) */
+  .marquee-section{padding:60px 0 90px;overflow:hidden;}
+  .marquee-row{display:flex;gap:12px;width:max-content;margin-bottom:12px;}
+  .marquee-row.r1{animation:scrollL 40s linear infinite;}
+  .marquee-row.r2{animation:scrollR 36s linear infinite;}
+  @keyframes scrollL{from{transform:translateX(0);}to{transform:translateX(-33.333%);}}
+  @keyframes scrollR{from{transform:translateX(-33.333%);}to{transform:translateX(0);}}
+  .tile{width:220px;height:150px;border-radius:18px;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px;position:relative;overflow:hidden;border:1px solid var(--line);}
+  .tile i{width:22px;height:22px;color:rgba(231,233,236,.85);}
+  .tile .tile-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:rgba(231,233,236,.9);letter-spacing:.03em;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ABOUT */
+  .about{padding:150px 0;text-align:center;position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+  .deco{position:absolute;color:var(--accent);opacity:.55;}
+  .deco.tl{top:6%;left:2%;}
+  .deco.bl{bottom:10%;left:6%;}
+  .deco.tr{top:6%;right:2%;}
+  .deco.br{bottom:10%;right:6%;}
+  .section-head{font-weight:700;letter-spacing:-0.03em;font-size:clamp(2.6rem,9vw,6.5rem);margin-bottom:2.2rem;line-height:0.95;}
+  .about p{max-width:620px;margin:0 auto;color:var(--text-dim);font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.85;}
+  .cta-row{margin-top:2.6rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+
+  /* SKILLS (big numbered list like Services) */
+  .skills{background:#F4F1EA;color:#0C0C0C;border-radius:48px 48px 0 0;padding:130px 0 90px;}
+  .skills .section-head{text-align:center;color:#0C0C0C;}
+  .skills-list{max-width:920px;margin:0 auto;}
+  .skill-item{display:flex;gap:1.8rem;align-items:flex-start;padding:2.4rem 0;border-bottom:1px solid rgba(12,12,12,.14);}
+  .skill-num{font-weight:700;font-size:clamp(2.4rem,6vw,4rem);color:#0C0C0C;line-height:1;flex:none;width:110px;}
+  .skill-item h3{font-size:clamp(1.1rem,2.2vw,1.55rem);font-weight:600;margin-bottom:.5rem;text-transform:uppercase;}
+  .skill-item p{color:rgba(12,12,12,.62);line-height:1.7;font-size:0.98rem;max-width:600px;font-weight:300;}
+
+  /* PROJECTS */
+  .projects{background:var(--bg);border-radius:48px 48px 0 0;margin-top:-40px;position:relative;z-index:5;padding:130px 0 60px;}
+  .projects .section-head{text-align:left;}
+  .proj-card{position:sticky;border:2px solid var(--line);border-radius:36px;background:var(--bg);padding:2.2rem;margin-bottom:26px;}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.2rem;margin-bottom:1.6rem;}
+  .proj-num{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--text);opacity:.18;font-size:clamp(2.6rem,6vw,4.5rem);line-height:1;}
+  .proj-meta{display:flex;flex-direction:column;gap:.3rem;}
+  .proj-cat{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);}
+  .proj-name{font-size:clamp(1.3rem,3vw,2rem);font-weight:700;}
+  .proj-desc{color:var(--text-dim);max-width:520px;line-height:1.65;margin-top:.5rem;font-size:0.95rem;}
+  .tag-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-dim);border:1px solid var(--line);border-radius:6px;padding:0.25rem 0.6rem;}
+  .art-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;}
+  .art-col{display:flex;flex-direction:column;gap:14px;}
+  .art-tile{border-radius:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .art-tile i{width:34px;height:34px;color:rgba(255,255,255,.85);}
+  .art-tile.small{height:110px;}
+  .art-tile.tall{height:100%;min-height:246px;}
+
+  /* CONTACT */
+  footer{padding:150px 0 60px;text-align:center;border-top:1px solid var(--line);margin-top:60px;}
+  footer .section-head{margin-bottom:1.2rem;}
+  footer p{color:var(--text-dim);max-width:480px;margin:0 auto 2.4rem;}
+  .foot-links{display:flex;justify-content:center;gap:2rem;margin-top:3rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--text-dim);}
+  .foot-links a:hover{color:var(--accent);}
+  .copyright{margin-top:3rem;font-size:0.78rem;color:#5b6169;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">Ebube Nwaigbo</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">Data Scientist &amp; Data Engineer</div>
+    <h1 class="hero-heading grad-text">hi, i&apos;m ebube</h1>
+
+    <div class="hero-bottom">
+      <p>a data scientist and engineer driven by building systems that turn raw data into real decisions</p>
+      <div id="magnet" style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#contact" class="btn btn-solid">Contact Me</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-row r1" id="row1"></div>
+  <div class="marquee-row r2" id="row2"></div>
+</div>
+
+<div class="wrap">
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <i class="deco tl" data-lucide="database" style="width:70px;height:70px;"></i>
+    <i class="deco bl" data-lucide="git-branch" style="width:56px;height:56px;"></i>
+    <i class="deco tr" data-lucide="cpu" style="width:70px;height:70px;"></i>
+    <i class="deco br" data-lucide="terminal-square" style="width:60px;height:60px;"></i>
+
+    <h2 class="section-head grad-text reveal">about me</h2>
+    <p class="reveal">
+      I'm a data scientist and product operations specialist who builds things that actually run:
+      predictive models, RAG-based AI systems, and automation pipelines that replace manual work
+      with reliable code. My background spans product ops, freelance data automation, and a
+      hands-on entrepreneurial streak that keeps me building outside the day job too. I'm currently
+      deepening my data engineering practice while sharpening the ML and AI systems work I already ship.
+    </p>
+    <div class="cta-row reveal">
+      <a href="#projects" class="btn btn-ghost">See the projects</a>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills">
+  <div class="wrap">
+    <h2 class="section-head reveal">services</h2>
+    <div class="skills-list">
+      <div class="skill-item reveal">
+        <div class="skill-num">01</div>
+        <div><h3>Machine Learning &amp; Predictive Modeling</h3>
+        <p>Classification, regression, and risk models, with explainability (SHAP) and evaluation built in, not bolted on.</p></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-num">02</div>
+        <div><h3>AI Systems &amp; LLM Engineering</h3>
+        <p>RAG chatbots and AI-powered tools built with LangChain and vector search, deployed with real CI/CD.</p></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-num">03</div>
+        <div><h3>Data Engineering &amp; Orchestration</h3>
+        <p>Airflow-orchestrated pipelines, data lakes, and warehouses designed for idempotency and fault tolerance.</p></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-num">04</div>
+        <div><h3>Process Automation</h3>
+        <p>Lead qualification and workflow systems built on Make.com and API integrations that replace hours of manual work.</p></div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-num">05</div>
+        <div><h3>Analytics &amp; Business Intelligence</h3>
+        <p>Turning raw data into stakeholder-ready decisions: KPI tracking, dashboards, and clear reporting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2 class="section-head grad-text reveal">project</h2>
+    <div id="projList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="wrap">
+  <footer id="contact">
+    <h2 class="section-head grad-text reveal">let's build</h2>
+    <p class="reveal">Open to data science, data engineering, and AI systems roles, and always open to a good conversation about the work.</p>
+    <div class="cta-row reveal">
+      <a href="mailto:nwaigboebube@gmail.com" class="btn btn-solid">Email Me</a>
+    </div>
+    <div class="foot-links reveal">
+      <a href="https://github.com/corerage" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/ebube-nwaigbo/" target="_blank">LinkedIn</a>
+    </div>
+    <div class="copyright">© 2026 Ebube Nwaigbo. Built with intent, not a template.</div>
+  </footer>
+</div>
+
+<script>
+lucide.createIcons();
+
+// magnetic button effect
+const magnet = document.getElementById('magnet');
+const padding = 80, strength = 4;
+window.addEventListener('mousemove', (e)=>{
+  const rect = magnet.getBoundingClientRect();
+  const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+  const dx = e.clientX - cx, dy = e.clientY - cy;
+  const dist = Math.hypot(dx,dy);
+  if(dist < rect.width/2 + padding){
+    magnet.style.transform = `translate3d(${dx/strength}px, ${dy/strength}px, 0)`;
+  } else {
+    magnet.style.transform = 'translate3d(0,0,0)';
+  }
+});
+
+// marquee tiles: tech stack, tinted tiles
+const stack = [
+  {icon:'brain-circuit', label:'PyTorch / SHAP', c1:'#3a2a12', c2:'#6b4a15'},
+  {icon:'database', label:'PostgreSQL / SQL', c1:'#12242a', c2:'#1e4a52'},
+  {icon:'workflow', label:'Apache Airflow', c1:'#2a1230', c2:'#4a1e52'},
+  {icon:'bot', label:'LangChain / RAG', c1:'#122a1a', c2:'#1e522f'},
+  {icon:'container', label:'Docker', c1:'#141c2a', c2:'#1e3252'},
+  {icon:'cloud', label:'AWS / GCP', c1:'#2a1a12', c2:'#522f1e'},
+  {icon:'git-branch', label:'dbt / ETL', c1:'#241230', c2:'#3d1e52'},
+  {icon:'bar-chart-3', label:'Analytics / BI', c1:'#122a24', c2:'#1e5246'},
+  {icon:'terminal-square', label:'Python', c1:'#2a1212', c2:'#521e1e'},
+  {icon:'zap', label:'Automation', c1:'#2a2412', c2:'#524a1e'},
+];
+function buildRow(id, arr){
+  const row = document.getElementById(id);
+  [...arr, ...arr, ...arr].forEach(s=>{
+    const el = document.createElement('div');
+    el.className = 'tile';
+    el.style.background = `linear-gradient(150deg, ${s.c1}, ${s.c2})`;
+    el.innerHTML = `<i data-lucide="${s.icon}"></i><span class="tile-label">${s.label}</span>`;
+    row.appendChild(el);
+  });
+}
+buildRow('row1', stack.slice(0,5));
+buildRow('row2', stack.slice(5,10));
+lucide.createIcons();
+
+// reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// projects data
+const projects = [
+  { num:'01', cat:'AI System', name:'Nne: Medical Chatbot',
+    desc:'A RAG-based medical assistant built with LangChain, OpenAI, and Pinecone, deployed to AWS through Docker + GitHub Actions CI/CD.',
+    tags:['LangChain','FastAPI','Pinecone','AWS'], link:'https://github.com/corerage/Medical-Chatbot-System',
+    icons:['bot','cloud','database'] },
+  { num:'02', cat:'Data Engineering', name:'NYC Taxi ETL Pipeline',
+    desc:'A production-style pipeline orchestrating ingestion through Airflow into a GCS data lake and BigQuery warehouse.',
+    tags:['Airflow','Docker','GCP','BigQuery'], link:'https://github.com/corerage/airflow-etl-data-lake-warehouse',
+    icons:['workflow','cloud','database'] },
+  { num:'03', cat:'Machine Learning', name:'Loan Approval Prediction',
+    desc:'Compared four classification models to predict loan eligibility. XGBoost reached 0.794 ROC-AUC.',
+    tags:['XGBoost','scikit-learn'], link:'https://github.com/corerage/Loan_Approval_Prediction',
+    icons:['brain-circuit','bar-chart-3','git-compare'] },
+  { num:'04', cat:'ML Deployment', name:'Churn Prediction Service',
+    desc:'A churn classifier served as a containerized REST API with Flask and gunicorn, from notebook to live scoring.',
+    tags:['Docker','Flask'], link:'https://github.com/corerage/Churn_rate_deployment',
+    icons:['container','server','activity'] },
+  { num:'05', cat:'Interactive App', name:'Insurance Cost Predictor',
+    desc:'A Streamlit app estimating insurance costs from demographic and lifestyle inputs, backed by a regression model.',
+    tags:['Streamlit','Regression'], link:'https://github.com/corerage/House_Insurance_Prediction',
+    icons:['line-chart','calculator','layout-dashboard'] },
+];
+
+const list = document.getElementById('projList');
+const palette = ['#3a2a12,#6b4a15','#12242a,#1e4a52','#2a1230,#4a1e52','#122a1a,#1e522f','#141c2a,#1e3252'];
+projects.forEach((p,i)=>{
+  const [c1,c2] = palette[i].split(',');
+  const card = document.createElement('div');
+  card.className = 'proj-card';
+  card.style.top = (90 + i*20) + 'px';
+  card.innerHTML = `
+    <div class="proj-top">
+      <div style="display:flex;gap:1.2rem;align-items:flex-start;">
+        <div class="proj-num">${p.num}</div>
+        <div class="proj-meta">
+          <div class="proj-cat">${p.cat}</div>
+          <div class="proj-name">${p.name}</div>
+          <p class="proj-desc">${p.desc}</p>
+          <div class="tag-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+      <a href="${p.link}" target="_blank" class="btn btn-ghost">View Project</a>
+    </div>
+    <div class="art-grid">
+      <div class="art-col">
+        <div class="art-tile small" style="background:linear-gradient(135deg,${c1},${c2})"><i data-lucide="${p.icons[0]}"></i></div>
+        <div class="art-tile small" style="background:linear-gradient(135deg,${c2},${c1})"><i data-lucide="${p.icons[1]}"></i></div>
+      </div>
+      <div class="art-tile tall" style="background:linear-gradient(160deg,${c1},${c2})"><i data-lucide="${p.icons[2]}" style="width:56px;height:56px;"></i></div>
+    </div>
+  `;
+  list.appendChild(card);
+});
+lucide.createIcons();
+
+function updateStack(){
+  const cards = document.querySelectorAll('.proj-card');
+  const vh = window.innerHeight;
+  cards.forEach((card,i)=>{
+    const rect = card.getBoundingClientRect();
+    const stickyTop = 90 + i*20;
+    if(rect.top <= stickyTop + 4){
+      const progress = Math.min(1, Math.max(0, (stickyTop - rect.top) / vh));
+      card.style.transform = `scale(${1 - Math.min(0.06, progress*0.06)})`;
+      card.style.opacity = 1 - progress*0.15;
+    } else {
+      card.style.transform = 'scale(1)';
+      card.style.opacity = 1;
+    }
+  });
+}
+window.addEventListener('scroll', ()=>window.requestAnimationFrame(updateStack), {passive:true});
+updateStack();
+</script>
+</body>
+</html>
